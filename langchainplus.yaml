@@ -1,0 +1,23 @@
+name: royalpresent-api
+description: >
+  Tool for querying machine embroidery designs from Royal Present Embroidery using their public API.
+type: tool
+tags: [api, embroidery, openapi, plugin]
+author: royalpresent
+license: cc-by-4.0
+
+tool:
+  type: requests
+  base_url: https://royal-present.com/api/gpt
+  endpoints:
+    - name: search_designs
+      path: /designs/
+      method: get
+      description: Search embroidery designs by query, categoryId or hoop.
+      query_params:
+        - name: query
+          required: false
+        - name: categoryId
+          required: false
+        - name: hoop
+          required: false
